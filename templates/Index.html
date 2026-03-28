@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayushman Bharat Digital Mitra</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{url_for('static',filename='CSS/1.css')}}">
+
+</head>
+<body>
+<div class="top-strip"></div>
+
+<!-- Top Info Bar -->
+<div class="top-bar">
+    <div class="toll-free">
+        Toll Free: <strong>14555 / 1800-111-565</strong>
+    </div>
+
+    <div class="top-controls">
+        <button id="emergency-btn" onclick="findNearbyHospitals()">
+            🚨 Emergency
+        </button>
+        <span id="emergency-status"></span>
+        <button id="theme-toggle" class="theme-btn">
+            <i class="fas fa-moon"></i>
+            <span>Theme</span>
+        </button>
+    </div>
+</div>
+
+<div class="header">
+    <div class="header-left">
+        <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="PM-JAY Logo">
+        <div>
+            <div class="header-title">Ayushman Bharat Digital Mitra</div>
+            <div class="header-subtitle">National Health Authority Assistance</div>
+        </div>
+    </div>
+</div>
+
+<div class="main-container" >
+
+    <div class="chat-card">
+
+        <div class="initial-message">Ask your query about Ayushman Bharat scheme</div>
+
+        <div class="greeting-box">
+            <div class="greeting-badge">🏥 PM-JAY Hospital Finder</div>
+            <h2 id="greeting-text">Good Afternoon</h2>
+            <p class="sub-text">Find empanelled hospitals under Ayushman Bharat across Karnataka</p>
+
+            <!-- SUGGESTION CHIPS -->
+            <div class="suggestion-grid">
+                <button class="suggestion-chip" onclick="fillQuery('Eye hospital in Bengaluru')">
+                    👁️ Eye hospital in Bengaluru
+                </button>
+                <button class="suggestion-chip" onclick="fillQuery('Heart hospital in Mysuru')">
+                    ❤️ Heart hospital in Mysuru
+                </button>
+                <button class="suggestion-chip" onclick="fillQuery('Dental hospital in Mangaluru')">
+                    🦷 Dental in Mangaluru
+                </button>
+                <button class="suggestion-chip" onclick="fillQuery('Orthopaedics hospital in Dharwad')">
+                    🦴 Orthopaedics in Dharwad
+                </button>
+                <button class="suggestion-chip" onclick="fillQuery('Child specialist hospital in Hassan')">
+                    👶 Child specialist in Hassan
+                </button>
+                <button class="suggestion-chip" onclick="fillQuery('General hospital in Tumakuru')">
+                    🏨 General hospital in Tumakuru
+                </button>
+            </div>
+
+            <!-- STATS ROW -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-number">1000+</span>
+                    <span class="stat-label">Hospitals</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">30</span>
+                    <span class="stat-label">Districts</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">₹5L</span>
+                    <span class="stat-label">Coverage</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">Free</span>
+                    <span class="stat-label">Treatment</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="chat-container"></div>
+
+        <div class="input-section">
+            <form id="chat-form">
+                <div class="input-inner">
+                    <input type="text" id="user-input" placeholder="Type your query..." required autocomplete="off">
+                    <button type="button" id="mic-btn" class="action-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button type="submit" id="send-btn" class="action-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>  <!-- closes chat-card -->
+</div>      <!--  (closes main-container) -->
+
+<div class="footer">
+    © National Health Authority | Government of India
+</div>
+<script src="{{url_for('static',filename='JS/1.js')}}"></script>
+
+</body>
+</html>
